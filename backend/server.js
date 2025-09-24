@@ -32,6 +32,7 @@ if (!process.env.MONGO_URI) {
 }
 
 const app = express();
+app.set('trust proxy', 1); // allow secure cookies behind Render/Proxies
 const httpServer = createServer(app);
 const PORT = process.env.PORT || 3001;
 
@@ -46,7 +47,18 @@ const allowedOrigins = [
 ];
 
 app.use(cors({
-  origin: allowedOrigins,
+  origin: (origin, cb) => {
+    if (!origin) return cb(null, true);
+    return allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Not allowed by CORS"));
+  },
+  credentials: true,
+}));
+// Handle CORS preflight for all routes
+app.options("*", cors({
+  origin: (origin, cb) => {
+    if (!origin) return cb(null, true);
+    return allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Not allowed by CORS"));
+  },
   credentials: true,
 }));
 app.use(express.json({ limit: "200mb" }));
@@ -77,7 +89,11 @@ app.get("/api/v1/health", (_req, res) => res.status(200).json({ status: "ok", up
 // Socket.io
 const io = new SocketIOServer(httpServer, {
   cors: {
-    origin: allowedOrigins,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      return allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
     credentials: true,
   }
 });
