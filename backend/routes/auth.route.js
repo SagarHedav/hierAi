@@ -52,7 +52,7 @@ router.get('/google/callback', (req,res,next)=>{
     sameSite: isProd ? 'none' : 'lax',
     secure: isProd,
   })
-  res.redirect(process.env.CLIENT_URL || 'https://hierai-frontend.onrender.com')
+  res.redirect(process.env.CLIENT_URL || 'http://localhost:5173')
 })
 
 // Twitter callback (kept for signup)
@@ -69,7 +69,7 @@ router.get('/twitter/callback', (req,res,next)=>{
     sameSite: isProd ? 'none' : 'lax',
     secure: isProd,
   })
-  res.redirect(process.env.CLIENT_URL || 'https://hierai-frontend.onrender.com')
+  res.redirect(process.env.CLIENT_URL || 'http://localhost:5173')
 })
 
 router.get("/me",protectRoute,getCurrentUser)

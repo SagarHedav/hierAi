@@ -33,12 +33,16 @@ if (!process.env.MONGO_URI) {
 
 const app = express();
 app.set('trust proxy', 1); // allow secure cookies behind Render/Proxies
+
 const httpServer = createServer(app);
 const PORT = process.env.PORT || 3001;
 
-const FRONTEND_URL = process.env.CLIENT_URL || "https://hierai-frontend.onrender.com";
+const FRONTEND_URL = process.env.CLIENT_URL || "http://localhost:5173";
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
   "http://localhost:5174",
   "http://localhost:5175",
   "http://localhost:3000",
