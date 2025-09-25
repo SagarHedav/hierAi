@@ -7,7 +7,18 @@ import Post from "../components/Post";
 import { Users } from "lucide-react";
 import RecommendedUser from "../components/RecommendedUser";
 const HomePage = () => {
-  const { data: authUser } = useQuery({ queryKey: ["authUser"] });
+  const { data: authUser } = useQuery({ 
+    queryKey: ["authUser"],
+    queryFn: async () => {
+      try {
+        const res = await axiosInstance.get("/auth/me");
+        return res.data;
+      } catch (err) {
+        if (err?.response?.status === 401) return null;
+        throw err;
+      }
+    },
+  });
   
     const { data: recommendedUsers } = useQuery({
       queryKey: ["recommendedUsers"],
