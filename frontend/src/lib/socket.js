@@ -4,7 +4,7 @@ let socket = null
 
 export function connectSocket(){
   if (socket) return socket
-  const url = import.meta.env.MODE === 'development' ? 'http://localhost:3001' : 'https://hierai.onrender.com'
+  const url = 'http://localhost:3001'
   socket = io(url, { withCredentials: true, autoConnect: true, transports: ['websocket'] })
   return socket
 }
