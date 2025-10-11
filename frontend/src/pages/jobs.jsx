@@ -505,36 +505,38 @@ const JobsVirtualList = ({ jobs, appliedSet, authUser, onApply }) => {
   const Row = ({ index, style }) => {
     const job = jobs[index]
     return (
-      <div style={style} className="px-1">
-        <div className="p-4 bg-base-300 rounded shadow">
+      <div style={style} className="px-1 pb-4">
+        <div className="p-4 bg-base-300 rounded shadow mb-4">
           <h2 className="text-xl font-semibold flex items-center gap-2">
             <Link className='link link-hover' to={`/jobs/${job._id}`}>{job.title}</Link>
             {job.company?.name && (
               <span className="badge badge-outline">{job.company.name}</span>
             )}
           </h2>
-          <p className="text-info line-clamp-3">{job.description}</p>
-          <div className="text-sm text-info mt-2">
+          <p className="text-info line-clamp-3 mb-2">{job.description}</p>
+          <div className="text-sm text-info mb-3">
             Posted by: {job.created_by?.name || 'Unknown'}
           </div>
           {authUser?.role === 'student' && (
-            appliedSet.has(job._id) ? (
-              <span className="badge badge-success mt-3">Applied</span>
-            ) : (
-              <button
-                className="btn btn-success mt-3"
-                onClick={() => onApply(job)}
-              >
-                Apply
-              </button>
-            )
+            <div className="mt-3">
+              {appliedSet.has(job._id) ? (
+                <span className="badge badge-success">Applied</span>
+              ) : (
+                <button
+                  className="btn btn-success btn-sm"
+                  onClick={() => onApply(job)}
+                >
+                  Apply
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>
     )
   }
   const itemCount = jobs.length
-  const itemSize = 140 // px height per row
+  const itemSize = 180 // px height per row - increased to prevent overlap
   return (
     <List
       defaultHeight={600}
